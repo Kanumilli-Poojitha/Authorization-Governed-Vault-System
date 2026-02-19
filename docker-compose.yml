@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  blockchain:
+    image: trufflesuite/ganache:latest
+    command: --host 0.0.0.0 --port 8545 -a 10 -e 1000 --mnemonic "table sustain depart relax focus ski wheat chat runway february orchard foil"
+    ports:
+      - "8545:8545"
+
+  deployer:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      - blockchain
+    environment:
+      - RPC_URL=http://blockchain:8545
+      - DEPLOYER_PRIVATE_KEY=0x1178d35234ba2497e855da3984c7670c7217efafb3931470b102c7a72d4adc04
+      - RUN_TESTS=0
+    volumes:
+      - ./:/app
+    stdin_open: true
+    tty: true
+
+# The deployer will compile and run the deploy script connecting to the blockchain service.
