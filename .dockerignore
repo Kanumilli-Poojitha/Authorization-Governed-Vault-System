@@ -1,0 +1,10 @@
+node_modules
+artifacts
+cache
+.git
+.vscode
+tests
+npm-debug.log
+deploy-info.json
+/.env
+/*.tgz
